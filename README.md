@@ -1,7 +1,9 @@
 # SAXPY: C and x86-64 Assembly Benchmark
 
 Members:
+
 Garcia, Gavin Rafielo
+
 Guiller, Gerylyn
 
 This project implements and benchmarks the **SAXPY (Single-Precision A·X Plus Y)** operation using C and x86-64 Assembly.
