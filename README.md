@@ -12,16 +12,20 @@ Z[i] = A * X[i] + Y[i]
 The program runs both implementations on the same input vectors, checks their
 results, and reports their average execution times.
 
-
-## Quick Start
-
 **Requirements:** Windows, Visual Studio 2022, and the Desktop development with C++ workload.
 
 1. Download or clone this repository.
-2. Open `LBYARCH_x86-C.slnx` using Visual Studio.
-3. Select **Release** and **x64** from the configuration toolbar.
-4. Select **Build → Build Solution** or press `Ctrl + Shift + B`.
-5. Press `Ctrl + F5` to run the program.
+2. Open Visual Studio and create new project.
+3. In Source Files, add existing files: `main.c` and `saxpy.asm`
+4. Right-click on Project Folder, go to `Build Customizations...`, check masm, then `OK`.
+5. Right-click on `main.c` and go to `Properties`. Under `General`, apply these:
+   Exclude From Build -> `No`
+   Item Type -> C/C+ Compiler
+7. Right-click on `saxpy.asm` and go to `Properties`. Under `General`, apply these:
+   Exclude From Build -> `No`
+   Item Type -> `Microsoft Macro Assembler`
+8. Click `Build` or press `Ctrl + Shift + B` to build the program.
+9. Then, press `Ctrl + F5` to run the program.
 
 The program automatically tests vector sizes of `2^20` and `2^24`.
 
