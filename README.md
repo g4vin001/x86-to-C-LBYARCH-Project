@@ -1,5 +1,10 @@
 # SAXPY: C and x86-64 Assembly Benchmark
 
+## Members
+
+- Garcia, Gavin Rafielo
+- Guiller, Gerylyn
+
 This project implements and benchmarks the **SAXPY (Single-Precision A·X Plus Y)** operation using C and x86-64 Assembly.
 
 SAXPY performs the following vector operation:
@@ -119,20 +124,21 @@ The following table presents the actual average execution times obtained from th
 | \(2^{24}\) (16,777,216) | 50.394333 ms | 19.057297 ms | PASSED |
 | \(2^{30}\) (1,073,741,824) | Pending | Pending | Not tested |
 
-**Note:** The \(2^{30}\) benchmark has not yet been completed. Its execution times and correctness results will be added once the test has been successfully executed.
+**Note:** The \(2^{30}\) benchmark has not been completed due to memory limitations.
 
 ## Performance Analysis
 
 The x86-64 assembly implementation consistently outperformed the C implementation in both completed benchmark tests. For \(2^{20}\) elements, the assembly implementation achieved an average execution time of 1.327340 ms, compared to 3.233660 ms for C. For \(2^{24}\) elements, assembly took 19.057297 ms, while C took 50.394333 ms. This means that the assembly implementation was approximately 2.44 to 2.64 times faster across the two tests. This performance difference may be attributed to the assembly implementation's direct control over the instructions used for loading, multiplying, adding, and storing vector elements. However, the results are specific to the tested hardware and compiler configuration, and do not necessarily indicate that assembly will always outperform optimized C implementations.
 
 ## Correctness Screenshots
-
+![Correctness-Check](images/correctness-check.png)
 
 ### Test 1: Vector Size of \(2^{20}\)
+![Benchmark-2^20](images/benchmark-2^20.png)
 
 
 ### Test 2: Vector Size of \(2^{24}\)
-
+![Benchmark-2^24](images/benchmark-2^24.png)
 
 
 ## Memory Requirements
