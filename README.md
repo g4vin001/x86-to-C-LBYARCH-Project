@@ -1,10 +1,5 @@
 # SAXPY: C and x86-64 Assembly Benchmark
 
-Members:
-
-Garcia, Gavin Rafielo
-Guiller, Gerylyn
-
 This project implements and benchmarks the **SAXPY (Single-Precision A·X Plus Y)** operation using C and x86-64 Assembly.
 
 SAXPY performs the following vector operation:
@@ -13,14 +8,14 @@ SAXPY performs the following vector operation:
 Z[i] = A * X[i] + Y[i]
 ```
 
-The program executes both implementations using the same input vectors, verifies that their results match, and compares their average execution times.
+The program executes both implementations using the same input vectors, verifies the correctness of their results, and compares their average execution times.
 
 ## Requirements
 
 - Windows (64-bit)
 - Visual Studio 2022
-- **Desktop development with C++** workload installed
-- Microsoft Macro Assembler (MASM), included with the Visual Studio C++ development tools
+- Desktop development with C++ workload
+- Microsoft Macro Assembler (MASM)
 
 ## Setup and Build Instructions
 
@@ -32,12 +27,12 @@ Download or clone this repository to your local machine.
 
 1. Open Visual Studio 2022.
 2. Create a new **Empty Project (C++)**.
-3. Select the appropriate project name and location.
+3. Specify the project name and location.
 4. Create the project.
 
 ### 3. Add the Source Files
 
-In **Solution Explorer**:
+In Solution Explorer:
 
 1. Right-click **Source Files**.
 2. Select **Add → Existing Item**.
@@ -45,22 +40,17 @@ In **Solution Explorer**:
    - `main.c`
    - `saxpy.asm`
 
-Make sure both files are included in the project.
-
 ### 4. Enable MASM Build Customizations
 
-1. Right-click the project in **Solution Explorer**.
+1. Right-click the project in Solution Explorer.
 2. Select **Build Dependencies → Build Customizations...**.
-3. Check the **masm** option.
+3. Check **masm**.
 4. Click **OK**.
-
-This enables Visual Studio to recognize and assemble `.asm` files using Microsoft Macro Assembler.
 
 ### 5. Configure the C Source File
 
-1. Right-click `main.c` in Solution Explorer.
-2. Select **Properties**.
-3. Under **Configuration Properties → General**, configure the following:
+1. Right-click `main.c` and select **Properties**.
+2. Under **Configuration Properties → General**, configure:
 
 | Property | Value |
 |---|---|
@@ -71,9 +61,8 @@ Click **Apply**.
 
 ### 6. Configure the Assembly Source File
 
-1. Right-click `saxpy.asm` in Solution Explorer.
-2. Select **Properties**.
-3. Under **Configuration Properties → General**, configure the following:
+1. Right-click `saxpy.asm` and select **Properties**.
+2. Under **Configuration Properties → General**, configure:
 
 | Property | Value |
 |---|---|
@@ -84,65 +73,79 @@ Click **Apply**.
 
 ### 7. Configure the Target Platform
 
-Make sure the project is configured to build for **x64**.
+Make sure the project is configured for **x64**.
 
-1. In the Visual Studio toolbar, locate the Solution Platforms dropdown.
-2. Select **x64**.
-3. If x64 is unavailable, open **Configuration Manager** and add the x64 platform.
+### 8. Build and Run
 
-### 8. Build the Project
+1. Select **Build → Build Solution** or press `Ctrl + Shift + B`.
+2. Wait for the build to complete.
+3. Press `Ctrl + F5` to run the program without debugging.
 
-1. Select **Build → Build Solution**, or press `Ctrl + Shift + B`.
-2. Wait for the build process to finish.
-3. Check the Output window for any build errors.
-
-### 9. Run the Program
-
-Press `Ctrl + F5` to run the program without debugging.
-
-The program automatically benchmarks the following vector sizes:
+The program automatically benchmarks two vector sizes:
 
 - \(2^{20}\) elements
 - \(2^{24}\) elements
 
-It also checks the correctness of the results produced by the C and assembly implementations.
+Each implementation is executed 30 times per vector size. The program calculates the average execution time and checks whether both implementations produce the expected results.
 
 ## Testing an Additional Vector Size
 
-You can specify additional vector sizes through Visual Studio's command-line arguments.
+To test an additional vector size, specify an exponent through the project's command-line arguments.
 
 1. Right-click the project in Solution Explorer.
 2. Select **Properties**.
 3. Navigate to **Configuration Properties → Debugging**.
 4. Locate **Command Arguments**.
-5. Enter an exponent between `25` and `30`.
-6. Click **Apply**, then run the program using `Ctrl + F5`.
+5. Enter an exponent from `25` to `30`.
+6. Click **Apply** and run the program using `Ctrl + F5`.
 
-For example, entering:
+For example:
 
 ```text
-25
+30
 ```
 
-adds a benchmark test using \(2^{25}\) elements.
+This adds a benchmark test using \(2^{30}\) elements.
 
-The program uses the specified exponent to determine the additional vector size.
+The program supports exponents from 25 to 30 for this additional test.
+
+## Benchmark Results
+
+The following table presents the actual average execution times obtained from the benchmark tests.
+
+| Vector Size | C Average Time | Assembly Average Time | Correctness |
+|---|---:|---:|---|
+| \(2^{20}\) (1,048,576) | 3.233660 ms | 1.327340 ms | PASSED |
+| \(2^{24}\) (16,777,216) | 50.394333 ms | 19.057297 ms | PASSED |
+| \(2^{30}\) (1,073,741,824) | Pending | Pending | Not tested |
+
+**Note:** The \(2^{30}\) benchmark has not yet been completed. Its execution times and correctness results will be added once the test has been successfully executed.
+
+## Performance Analysis
+
+The x86-64 assembly implementation consistently outperformed the C implementation in both completed benchmark tests. For \(2^{20}\) elements, the assembly implementation achieved an average execution time of 1.327340 ms, compared to 3.233660 ms for C. For \(2^{24}\) elements, assembly took 19.057297 ms, while C took 50.394333 ms. This means that the assembly implementation was approximately 2.44 to 2.64 times faster across the two tests. This performance difference may be attributed to the assembly implementation's direct control over the instructions used for loading, multiplying, adding, and storing vector elements. However, the results are specific to the tested hardware and compiler configuration, and do not necessarily indicate that assembly will always outperform optimized C implementations.
+
+## Correctness Screenshots
+
+
+### Test 1: Vector Size of \(2^{20}\)
+
+
+### Test 2: Vector Size of \(2^{24}\)
+
+
 
 ## Memory Requirements
 
-Larger vector sizes require more available memory.
+The program allocates four single-precision floating-point arrays (`X`, `Y`, `Zc`, and `Zasm`), each requiring 4 bytes per element.
 
-The program allocates four arrays (`A`, `X`, `Y`, and `Z`), each containing single-precision floating-point values (4 bytes per element).
-
-Therefore, the approximate memory requirement is:
+The approximate memory requirement is:
 
 \[
 \text{Memory} = 4 \times 4 \times N = 16N \text{ bytes}
 \]
 
-where \(N\) is the number of vector elements.
-
-| Vector Size | Approximate Memory |
+| Vector Size | Approximate Total Memory |
 |---|---:|
 | \(2^{20}\) | 16 MiB |
 | \(2^{24}\) | 256 MiB |
@@ -153,19 +156,17 @@ where \(N\) is the number of vector elements.
 | \(2^{29}\) | 8 GiB |
 | \(2^{30}\) | 16 GiB |
 
-**Note:** These estimates account only for the four vector arrays. Actual memory usage may be higher due to the operating system, program overhead, and other running applications. Very large vector sizes may fail if sufficient contiguous virtual address space or physical memory is unavailable.
+**Note:** These estimates account for the four vector arrays only. Actual memory usage may be higher due to program overhead and other running applications. The \(2^{30}\) test requires approximately 16 GiB just for the arrays, so sufficient available memory is necessary.
 
 ## Troubleshooting
 
-If you encounter build errors, check the following:
-
-- **MASM is not recognized:** Make sure the `masm` build customization is enabled.
-- **Assembly file is not being compiled:** Verify that `saxpy.asm` has its Item Type set to `Microsoft Macro Assembler`.
-- **C file is not being compiled:** Verify that `main.c` has its Item Type set to `C/C++ Compiler`.
-- **Cannot open source files:** Make sure both `main.c` and `saxpy.asm` are added to the project and that their file paths are valid.
-- **Architecture or linker errors:** Make sure the project is configured for the x64 platform.
-- **Program fails with larger vector sizes:** Try a smaller exponent or close other memory-intensive applications.
+- **MASM is not recognized:** Ensure that the `masm` build customization is enabled.
+- **Assembly file is not being compiled:** Check that `saxpy.asm` uses the `Microsoft Macro Assembler` item type.
+- **C file is not being compiled:** Check that `main.c` uses the `C/C++ Compiler` item type.
+- **Cannot open source files:** Verify that both source files are added to the project and their file paths are valid.
+- **Architecture or linker errors:** Ensure that the project is configured for x64.
+- **Insufficient memory:** Use a smaller vector exponent or close other memory-intensive applications.
 
 ---
 
-**Note:** The benchmark results may vary depending on your processor, available memory, compiler optimizations, and other running processes.
+**End of README**
