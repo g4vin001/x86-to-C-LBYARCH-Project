@@ -18,7 +18,7 @@ results, and reports their average execution times.
 **Requirements:** Windows, Visual Studio 2022, and the Desktop development with C++ workload.
 
 1. Download or clone this repository.
-2. Open `SAXPY.sln` using Visual Studio.
+2. Open `LBYARCH_x86-C.slnx` using Visual Studio.
 3. Select **Release** and **x64** from the configuration toolbar.
 4. Select **Build → Build Solution** or press `Ctrl + Shift + B`.
 5. Press `Ctrl + F5` to run the program.
